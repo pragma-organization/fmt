@@ -577,6 +577,10 @@ TEST(format_test, args_in_different_positions) {
   EXPECT_EQ(fmt::format("{0}{1}{0}", "abra", "cad"), "abracadabra");
 }
 
+TEST(format_test, positional_arg_reuse) {
+  EXPECT_EQ(fmt::format("{0}-{1}-{0}", "ox", 42), "ox-42-ox");
+}
+
 TEST(format_test, arg_errors) {
   EXPECT_THROW_MSG((void)fmt::format(runtime("{")), format_error,
                    "invalid format string");
